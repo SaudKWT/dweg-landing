@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kuwait Oil Company</title>
+  <script>
+    /* The addresses of the files are relative, so the address of the folder must end with "/". */
+    if (!/(\/|\.html)$/.test(location.pathname)) location.replace(location.pathname + "/" + location.search + location.hash);
+  </script>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="assets/koc-font.css">
+  <link rel="stylesheet" href="assets/koc.css">
+  <script src="assets/data.js"></script>
+  <script src="assets/icons.js"></script>
+  <script src="assets/koc.js"></script>
+  <script src="assets/hero.js" defer></script>
+</head>
+<body>
+  <!-- The landing page, and the shell that shows a dashboard in its middle: index.html?open=ID
+       The content comes from assets/data.js. The layout comes from home() in assets/koc.js. -->
+  <a class="koc-skip" href="#koc-content">Go to the content</a>
+  <div data-koc-home>
+    <div class="koc-hero-scene" data-koc-hero aria-hidden="true">
+      <img class="is-light" src="assets/hero-light.webp" alt="" loading="lazy">
+      <img class="is-dark" src="assets/hero-dark.webp" alt="" loading="lazy">
+    </div>
+    <div class="koc-home__page" data-koc-home-page></div>
+  </div>
+</body>
+</html>
