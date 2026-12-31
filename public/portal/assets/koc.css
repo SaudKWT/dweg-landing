@@ -46,11 +46,12 @@
   --destructive-foreground: #FFFFFF;
 
   /* Chart series: use in this order. Do not skip and do not repeat. */
+  /* Charts: blue, orange, teal, purple, grey. The Power BI theme has the same colours in the same order. */
   --chart-1: #0060A9;
-  --chart-2: #CC5E66;
-  --chart-3: #842F70;
-  --chart-4: #009561;
-  --chart-5: #5D63BE;
+  --chart-2: #C8571B;
+  --chart-3: #00A39B;
+  --chart-4: #842F70;
+  --chart-5: #353C44;
   /* One blue from light to dark, for periods in order or for bands. */
   --chart-step-1: color-mix(in srgb, var(--chart-1) 26%, var(--card));
   --chart-step-2: color-mix(in srgb, var(--chart-1) 40%, var(--card));
@@ -143,10 +144,10 @@
   --info-muted: #13444F;         --info-muted-foreground: #8BCFDB;
   --destructive-foreground: #14181B;
   --chart-1: #3284D0;
-  --chart-2: #D0787B;
-  --chart-3: #BD41A0;
-  --chart-4: #00AA6F;
-  --chart-5: #7278E4;
+  --chart-2: #D9672A;
+  --chart-3: #14B3A2;
+  --chart-4: #BD41A0;
+  --chart-5: #C9D0D6;
   --sidebar: #262B31;
   --sidebar-foreground: #E8EAED;
   --sidebar-accent: #353C44;
