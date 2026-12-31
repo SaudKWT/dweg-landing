@@ -807,3 +807,6 @@ body.koc-app > .koc-topbar { position: sticky; z-index: 30; top: 0; margin-left:
   .koc-sidebar, .koc-bar, .koc-topbar__find, .koc-icon-button, .koc-hero-scene, .koc-filters, .koc-hover, .koc-hint, .koc-popup { display: none !important; }
   .koc-app, [data-rail] .koc-app { --side: 0rem; --start: 0rem; }
 }
+
+/* Public copy only: the older DWOS overview draws its own sidebar (18rem). The portal has the menu, so that part stays out of view. */
+@media (min-width: 60.01rem) { .koc-shell__panel iframe[src^="https://dwos-logistics-overview.vercel.app/"] { width: calc(100% + 18rem); max-width: none; margin-left: -18rem; } }
