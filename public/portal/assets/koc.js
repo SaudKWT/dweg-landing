@@ -739,7 +739,7 @@
    *   tops: { name, unit, values }            a number above each column ("stacked")
    *   line: { name, values, toDate }          a line on the same axis ("stacked")
    *   In one series, color: "step-1" to "step-6" is one blue from light to dark, for
-   *   periods in order. "none" is grey. negative: "2" is the colour of a value below zero.
+   *   periods in order. "none" is grey. negative: "3" (red) is the colour of a value below zero.
    * })
    */
   function chart(host, c) {
@@ -858,7 +858,7 @@
         if (!bars) {
           const ends = [];
           series.forEach((q, j) => {
-            trace(q.values, paint(j), c.toDate);
+            trace(q.values, paint(j), c.toDate, /chart-4\)/.test(paint(j)) ? 2.75 : 2); /* yellow is pale on white, so its line is thicker */
             let e = q.values.length - 1; while (e >= 0 && (q.values[e] === null || q.values[e] === undefined)) e--;
             if (e < 0) return;
             s.append(svg("circle", { cx: x(e), cy: y(q.values[e]), r: 4, fill: paint(j), stroke: "var(--card)", "stroke-width": 2 }));
@@ -1130,12 +1130,13 @@
       el("thead", {}, el("tr", {}, c.table.columns.map((t, i) => el("th", { scope: "col", class: i ? "koc-num" : null }, t)))),
       el("tbody", {}, c.table.rows.map((r) => el("tr", {}, r.map((t, i) => el(i ? "td" : "th", i ? { class: "koc-num" } : { scope: "row" }, t))))))));
     if (c.share) {
+      const shade = (p, i) => (p.color ? `var(--chart-${p.color})` : COLORS[i]);
       const s = c.share, bar = el("div", { class: "koc-share", "aria-hidden": "true" });
       const all = s.parts.reduce((t, p) => t + p.value, 0);
-      const about = (p, i) => ({ title: c.title, rows: [{ color: COLORS[i], name: p.name, value: number(p.value) }, { name: "Share", value: number((p.value / all) * 100, 1) + "%" }] });
-      s.parts.forEach((p, i) => { const b = el("span", {}); b.style.flexGrow = p.value; b.style.background = COLORS[i]; tip(b, about(p, i)); bar.append(b); });
+      const about = (p, i) => ({ title: c.title, rows: [{ color: shade(p, i), name: p.name, value: number(p.value) }, { name: "Share", value: number((p.value / all) * 100, 1) + "%" }] });
+      s.parts.forEach((p, i) => { const b = el("span", {}); b.style.flexGrow = p.value; b.style.background = shade(p, i); tip(b, about(p, i)); bar.append(b); });
       card.append(el("p", { class: "koc-figure" }, number(s.value, s.decimals), el("span", {}, s.unit), el("small", {}, s.text)), bar,
-        el("ul", { class: "koc-share__parts" }, s.parts.map((p, i) => { const li = el("li", {}, el("span", {}, key(COLORS[i]), p.name), el("b", {}, number(p.value))); tip(li, about(p, i)); return li; })));
+        el("ul", { class: "koc-share__parts" }, s.parts.map((p, i) => { const li = el("li", {}, el("span", {}, key(shade(p, i)), p.name), el("b", {}, number(p.value))); tip(li, about(p, i)); return li; })));
     }
     if (c.chart) { const f = el("figure", {}); card.append(f); chart(f, { title: c.title, ...c.chart }); }
     return card;

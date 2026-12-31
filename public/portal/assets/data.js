@@ -107,7 +107,7 @@ window.KOC_DATA = {
         rows: [
           [
             { title: "Well performance by asset", note: "Share of wells in each band, 2025–26. The number above each column is the share with room to improve.", chart: { type: "stacked", unit: "%", height: 270, labels: ["NK", "SEK", "WK", "HO", "Gas"], tops: {name: "Room to improve", unit: "%", values: [39, 32, 44, 27, 43]}, series: [
-              {name: "Behind the median", color: "2", values: [24, 18, 35, 9, 31]},
+              {name: "Behind the median", color: "3", values: [24, 18, 35, 9, 31]},
               {name: "Ahead of the median", color: "step-2", values: [15, 14, 9, 18, 12]},
               {name: "Ahead of the top quartile", color: "step-4", values: [27, 44, 14, 73, 27]},
               {name: "Ahead of the best in class", color: "1", values: [28, 19, 29, 0, 22]},
@@ -124,7 +124,7 @@ window.KOC_DATA = {
           ],
           [
             { title: "Twelve years of wells", note: "Share of wells in each band. The number above each column is the wells drilled. 2026–27 is not complete.", grow: 2, chart: { type: "stacked", unit: "%", height: 300, labels: ["15–16", "16–17", "17–18", "18–19", "19–20", "20–21", "21–22", "22–23", "23–24", "24–25", "25–26", "26–27"], tops: {name: "Wells drilled", unit: "", values: [181, 249, 308, 216, 169, 201, 186, 223, 219, 245, 356, 150]}, line: {name: "Ahead of the top quartile, total", values: [16, 33, 34, 28, 29, 29, 38, 50, 58, 56, 72, 78], toDate: 11}, series: [
-              {name: "Behind the median", color: "2", values: [39, 31, 28, 33, 42, 49, 38, 24, 21, 20, 16, 10]},
+              {name: "Behind the median", color: "3", values: [39, 31, 28, 33, 42, 49, 38, 24, 21, 20, 16, 10]},
               {name: "Ahead of the median", color: "step-2", values: [7, 12, 22, 13, 12, 11, 13, 18, 16, 17, 7, 8]},
               {name: "Ahead of the top quartile", color: "step-4", values: [5, 20, 22, 14, 12, 14, 21, 34, 39, 34, 46, 43]},
               {name: "Ahead of the best in class", color: "1", values: [11, 13, 12, 14, 17, 15, 17, 16, 19, 22, 26, 35]},
@@ -132,7 +132,7 @@ window.KOC_DATA = {
             ] } },
             { title: "Drilling time", note: "Share of rig days, 2025–26", chart: { type: "stacked", unit: "%", height: 300, labels: ["Deep drilling", "Development drilling"], tops: {name: "Non-productive", unit: "% NPT", values: [29, 15]}, series: [
               {name: "Productive", values: [71, 85]},
-              {name: "Non-productive", values: [29, 15]},
+              {name: "Non-productive", color: "3", values: [29, 15]},
             ] } },
           ],
         ],
@@ -177,7 +177,7 @@ window.KOC_DATA = {
               {name: "In the contract time", values: [66, 74, 82]},
             ] } },
             { title: "Days against the contract time", note: "Rig days saved (+) or lost (−)", chart: { type: "bar", unit: "days", signed: true, values: true, height: 200, labels: ["23–24", "24–25", "25–26"], series: [
-              {name: "Rig days", values: [-170, 205, 690], negative: "2"},
+              {name: "Rig days", values: [-170, 205, 690], negative: "3"},
             ] } },
           ],
         ],
@@ -194,7 +194,7 @@ window.KOC_DATA = {
               {name: "Q1 26–27", color: "step-5", values: [15.1, 18.9, 12.2, 12.6, 6.4, 14.2]},
               {name: "Q2 26–27", color: "step-6", values: [18.7, 21.3, 9.1, 15.8, -6.5, 16.5]},
             ] } },
-            { title: "Jobs in the standard duration", note: "This fiscal year", share: {value: 78.3, decimals: 1, unit: "%", text: "of 327 jobs", parts: [{name: "In the standard", value: 256}, {name: "Behind the standard", value: 71}]}, chart: { type: "hbar", unit: "%", decimals: 1, height: 84, labels: ["Q1 26–27", "Q2 26–27"], series: [
+            { title: "Jobs in the standard duration", note: "This fiscal year", share: {value: 78.3, decimals: 1, unit: "%", text: "of 327 jobs", parts: [{name: "In the standard", value: 256}, {name: "Behind the standard", color: "3", value: 71}]}, chart: { type: "hbar", unit: "%", decimals: 1, height: 84, labels: ["Q1 26–27", "Q2 26–27"], series: [
               {name: "In the standard duration", values: [80.3, 76.0]},
             ] } },
           ],
