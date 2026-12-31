@@ -493,7 +493,7 @@
       more.replaceChildren(...[block("Pinned", pinned()), block("Recent", recent(), el("button", { type: "button", onclick: () => { store.set("recent", []); changed(); } }, "Clear", sr(" recent dashboards")))].filter(Boolean));
       if (focusId) { const b = more.querySelector(`[data-pin="${CSS.escape(focusId)}"]`) || bar.querySelector(".koc-sidebar__row"); if (b) b.focus(); }
     };
-    const toggle = el("button", { type: "button", class: "koc-icon-button koc-sidebar__toggle", onclick: () => foldSidebar() }, icon("panel-left"), sr("Sidebar"));
+    const toggle = el("button", { type: "button", class: "koc-icon-button koc-sidebar__toggle", onclick: () => foldSidebar() }, icon("pin"), sr("Pin the sidebar"));
     const bar = el("aside", { class: "koc-sidebar", id: "koc-sidebar", "aria-label": "Dashboards and tools" },
       el("div", { class: "koc-sidebar__top" },
         el("a", { class: "koc-sidebar__brand", "aria-label": `${DATA.portal.name || "Portal"} ${DATA.portal.company || ""}, home page`, href: homeUrl(), onclick: goHome }, emblem(),
@@ -503,7 +503,7 @@
         el("nav", { "aria-label": "Dashboards and tools" }, el("ul", {}, rows)), more));
     document.addEventListener("koc:links", drawMore);
     drawMore();
-    const draw = () => { const closed = railed(); toggle.title = (closed ? "Keep the sidebar open" : "Close the sidebar") + " (Ctrl+B)"; toggle.setAttribute("aria-expanded", String(!closed)); };
+    const draw = () => { const closed = railed(); toggle.title = (closed ? "Pin the sidebar" : "Unpin the sidebar") + " (Ctrl+B)"; toggle.setAttribute("aria-pressed", String(!closed)); };
     document.addEventListener("koc:sidebar", draw);
     document.addEventListener("koc:go", () => { bar.classList.remove("is-open"); mark(); });
     draw(); mark();
