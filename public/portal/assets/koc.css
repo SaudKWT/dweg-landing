@@ -652,9 +652,9 @@ body.koc-app > .koc-topbar { position: sticky; z-index: 30; top: 0; margin-left:
 .koc-hero-scene { position: absolute; z-index: -1; inset: 0 0 auto; height: 78vh; min-height: 32rem; overflow: hidden; background: linear-gradient(to bottom, color-mix(in srgb, var(--primary) 26%, var(--background)), color-mix(in srgb, var(--primary) 5%, var(--background)) 32%, var(--background) 60%); }
 /* The scene ends in the page colour, so no edge shows behind the KPI cards. */
 .koc-hero-scene::after { content: ""; position: absolute; inset: 60% 0 0; background: linear-gradient(to bottom, transparent, var(--background) 92%); }
-/* A light wash on the left keeps the title easy to read. */
-.koc-hero-scene::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(to right, color-mix(in srgb, var(--background) 62%, transparent), color-mix(in srgb, var(--background) 45%, transparent) 25%, transparent 48%); }
-.dark .koc-hero-scene::before { background: linear-gradient(to right, color-mix(in srgb, var(--background) 84%, transparent), color-mix(in srgb, var(--background) 74%, transparent) 30%, transparent 52%); }
+/* A light wash behind the title and behind the thin sidebar keeps them easy to read. */
+.koc-hero-scene::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(to right, color-mix(in srgb, var(--background) 60%, transparent) 3rem, transparent 9rem), radial-gradient(ellipse 46% 34% at 50% 34%, color-mix(in srgb, var(--background) 66%, transparent), color-mix(in srgb, var(--background) 48%, transparent) 50%, transparent); }
+.dark .koc-hero-scene::before { background: linear-gradient(to right, color-mix(in srgb, var(--background) 74%, transparent) 3rem, transparent 9rem), radial-gradient(ellipse 50% 36% at 50% 34%, color-mix(in srgb, var(--background) 84%, transparent), color-mix(in srgb, var(--background) 70%, transparent) 50%, transparent); }
 .koc-hero-scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .koc-hero-scene img { display: none; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .koc-hero-scene[data-state="still"] img { display: block; }
@@ -663,7 +663,7 @@ body.koc-app > .koc-topbar { position: sticky; z-index: 30; top: 0; margin-left:
 
 .koc-hero-row { flex: 1; display: flex; flex-direction: column; }
 .koc-hero { flex: 1; display: flex; flex-direction: column; justify-content: center; min-height: 9rem; padding: var(--space-2) 0 var(--space-4); }
-.koc-hero h1 { font-size: clamp(2.25rem, 4.2vw, 6rem); font-weight: 500; line-height: 0.88; letter-spacing: -0.04em; text-transform: uppercase; color: var(--primary); }
+.koc-hero h1 { font-size: clamp(2.25rem, 4.2vw, 6rem); font-weight: 500; line-height: 0.88; letter-spacing: -0.04em; text-transform: uppercase; text-align: center; color: var(--primary); }
 .koc-hero h1 span { display: block; white-space: nowrap; }
 
 /* My dashboards: the pinned links, one click */
