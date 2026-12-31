@@ -33,6 +33,9 @@ holds **nine design directions (A–I), each in two rounds, and a third round of
 Hosted at https://dweg-landing.vercel.app. It opens on A v2, and the bar at the bottom left
 switches v1/v2/v3, the direction, dark mode and motion.
 
+The **Insights Portal** is a separate static page in `public/portal/`, at `/portal/`. It is a public copy:
+it has no server addresses, and all its figures are samples. Do not put the KOC version there.
+
 > **Every dashboard name, link and figure is a placeholder** (`src/landing/data.ts`). The eight
 > teams and their EN codes are real. Replace the placeholders before showing this to a KOC team.
 

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drilling performance (template)</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="assets/koc-font.css">
+  <link rel="stylesheet" href="assets/koc.css">
+  <script src="assets/data.js"></script>
+  <script src="assets/icons.js"></script>
+  <script src="assets/koc.js"></script>
+</head>
+<!--
+  TEMPLATE FOR ONE APPLICATION
+  koc.js adds the top bar and the sidebar of the portal. You write the middle section only.
+  1. Copy this file. Give it a new name.
+  2. Add it to a category in assets/data.js: { id: "my-app", icon: "gauge", label: "My app", platform: "app", href: "my-app.html" }
+  3. Set data-current below to that id. The sidebar then shows where the user is.
+  4. Replace the sample data. Delete the sections that you do not need.
+-->
+<body class="koc-app">
+  <a class="koc-skip" href="#content">Go to the content</a>
+  <div data-koc-sidebar data-current="drilling-v6-1"></div>
+
+  <main class="koc-main" id="content" tabindex="-1">
+
+    <header class="koc-page-header">
+      <div>
+        <p class="koc-small koc-muted">Drilling Performance</p>
+        <h1 class="koc-page-title">Drilling performance</h1>
+      </div>
+      <div style="display:flex;align-items:center;gap:var(--space-2)">
+        <span class="koc-badge koc-badge--warning">Sample data</span>
+        <button type="button" class="koc-button" onclick="window.print()"><i data-koc-icon="download"></i>Print or save as PDF</button>
+      </div>
+    </header>
+
+    <section aria-label="Main figures">
+      <ul class="koc-kpis" data-koc-kpis='[
+        {"label":"Wells delivered","value":150,"trend":[118,124,121,130,137,141,146,150]},
+        {"label":"Rate improvement","value":21.5,"decimals":1,"unit":"%","status":"good","trend":[12.4,13.8,15.1,14.6,17.2,18.9,20.3,21.5]},
+        {"label":"Non-productive time","value":18.9,"decimals":1,"unit":"%","status":"watch","trend":[23.1,22.4,21.7,22,20.6,19.8,19.2,18.9]},
+        {"label":"Well quality index","value":74,"unit":"%","status":"poor","trend":[79,78,78,76,77,75,75,74]}
+      ]'></ul>
+    </section>
+
+    <div class="koc-grid koc-grid--two">
+      <section class="koc-card" aria-labelledby="c1">
+        <div class="koc-card__head"><div><h2 class="koc-card__title" id="c1">Non-productive time by month</h2><p class="koc-card__note">Percent of rig time</p></div></div>
+        <figure data-koc-chart='{"type":"line","title":"Non-productive time by month","unit":"%","decimals":1,
+          "labels":["Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+          "series":[{"name":"Drilling","values":[23.1,22.4,21.7,22,20.6,19.8,19.5,19.2,18.9]},{"name":"Workover","values":[8.4,8.1,7.6,7.2,6.8,6.1,5.8,5.3,5]}],
+          "target":{"value":15,"name":"Drilling target"}}'></figure>
+      </section>
+
+      <section class="koc-card" aria-labelledby="c2">
+        <div class="koc-card__head"><div><h2 class="koc-card__title" id="c2">Wells delivered by month</h2><p class="koc-card__note">Number of wells</p></div></div>
+        <figure data-koc-chart='{"type":"stacked","title":"Wells delivered by month",
+          "labels":["Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+          "series":[{"name":"New wells","values":[12,14,13,15,16,14,17,16,15]},{"name":"Sidetracks","values":[1,2,2,1,3,2,2,3,2]}]}'></figure>
+      </section>
+
+      <section class="koc-card" aria-labelledby="c3">
+        <div class="koc-card__head"><div><h2 class="koc-card__title" id="c3">Lost time by cause</h2><p class="koc-card__note">Days, this fiscal year</p></div></div>
+        <figure data-koc-chart='{"type":"hbar","title":"Lost time by cause","unit":"days",
+          "labels":["Rig repair","Waiting on service company","Hole problems","Waiting on materials","Weather"],
+          "series":[{"name":"Lost time","values":[212,168,141,96,63]}]}'></figure>
+      </section>
+
+      <section class="koc-card" aria-labelledby="c4">
+        <div class="koc-card__head"><div><h2 class="koc-card__title" id="c4">Drilling rate by quarter</h2><p class="koc-card__note">Feet per day</p></div></div>
+        <figure data-koc-chart='{"type":"bar","title":"Drilling rate by quarter","unit":"ft",
+          "labels":["Q1","Q2","Q3"],
+          "series":[{"name":"Last fiscal year","values":[610,642,655]},{"name":"This fiscal year","values":[702,748,796]}]}'></figure>
+      </section>
+    </div>
+
+    <section aria-labelledby="t1" style="display:grid;gap:var(--space-3)">
+      <div class="koc-page-header">
+        <h2 class="koc-card__title" id="t1">Rigs</h2>
+        <div class="koc-filters">
+          <div class="koc-field"><label class="koc-label" for="f1">Find a rig</label><span class="koc-search"><i data-koc-icon="search"></i><input class="koc-input" id="f1" type="search" data-koc-filter="rigs" data-column="0"></span></div>
+          <div class="koc-field"><label class="koc-label" for="f2">Status</label>
+            <select class="koc-select" id="f2" data-koc-filter="rigs" data-column="4"><option value="">All</option><option value="on target">On target</option><option value="close">Close</option><option value="off target">Off target</option></select></div>
+        </div>
+      </div>
+      <div class="koc-table-wrap">
+        <table class="koc-table" id="rigs" data-koc-table>
+          <thead><tr><th scope="col" data-sort="text">Rig</th><th scope="col" data-sort="text">Area</th><th scope="col" class="koc-num" data-sort="number">Wells</th><th scope="col" class="koc-num" data-sort="number">NPT</th><th scope="col">Status</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Rig A</th><td>North</td><td class="koc-num">9</td><td class="koc-num">12.4%</td><td><span class="koc-badge koc-badge--success"><i data-koc-icon="circle-check"></i>On target</span></td></tr>
+            <tr><th scope="row">Rig B</th><td>North</td><td class="koc-num">7</td><td class="koc-num">17.8%</td><td><span class="koc-badge koc-badge--warning"><i data-koc-icon="triangle-alert"></i>Close</span></td></tr>
+            <tr><th scope="row">Rig C</th><td>West</td><td class="koc-num">11</td><td class="koc-num">9.6%</td><td><span class="koc-badge koc-badge--success"><i data-koc-icon="circle-check"></i>On target</span></td></tr>
+            <tr><th scope="row">Rig D</th><td>South and East</td><td class="koc-num">5</td><td class="koc-num">26.2%</td><td><span class="koc-badge koc-badge--danger"><i data-koc-icon="octagon-x"></i>Off target</span></td></tr>
+            <tr><th scope="row">Rig E</th><td>South and East</td><td class="koc-num">8</td><td class="koc-num">18.3%</td><td><span class="koc-badge koc-badge--warning"><i data-koc-icon="triangle-alert"></i>Close</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

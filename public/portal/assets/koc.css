@@ -1,0 +1,809 @@
+/*
+ * KOC portal kit: design system in one plain CSS file.
+ * No framework, no build step, no download from the internet.
+ *
+ *   1. Tokens       every colour, size and time value
+ *   2. Base
+ *   3. Components   .koc-*
+ *   4. App frame    sidebar + page
+ *   5. Home page
+ *
+ * RULE: outside section 1, use var(--token). Never write a colour code.
+ */
+
+/* ───────────────────────── 1. TOKENS ───────────────────────── */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces and text */
+  --background: #FFFFFF;
+  --foreground: #14181B;
+  --card: #FFFFFF;
+  --popover: #FFFFFF;
+  --muted: #E8EAED;
+  --muted-foreground: #55606B;
+  --accent: #E8EAED;
+  --accent-foreground: #262B31;
+  --border: #D4D9DE;        /* decorative lines: cards, dividers */
+  --input: #77818C;         /* edge of a control: must stay 3:1 */
+  --ring: #0060A9;          /* keyboard focus */
+
+  /* KOC blue */
+  --primary: #0060A9;
+  --primary-hover: #004F8D;
+  --primary-foreground: #FFFFFF;
+
+  /* Status: strong colour for icons and text, muted pair for backgrounds */
+  --success: #00704E;
+  --warning: #835200;
+  --destructive: #AA2422;
+  --info: #006B78;
+  --success-muted: #E0F7E4;      --success-muted-foreground: #10602D;
+  --warning-muted: #FFF0D5;      --warning-muted-foreground: #774914;
+  --destructive-muted: #FFEBE7;  --destructive-muted-foreground: #9A2925;
+  --info-muted: #DBF6FD;         --info-muted-foreground: #005A6A;
+  --destructive-foreground: #FFFFFF;
+
+  /* Chart series: use in this order. Do not skip and do not repeat. */
+  --chart-1: #0060A9;
+  --chart-2: #CC5E66;
+  --chart-3: #842F70;
+  --chart-4: #009561;
+  --chart-5: #5D63BE;
+  /* One blue from light to dark, for periods in order or for bands. */
+  --chart-step-1: color-mix(in srgb, var(--chart-1) 26%, var(--card));
+  --chart-step-2: color-mix(in srgb, var(--chart-1) 40%, var(--card));
+  --chart-step-3: color-mix(in srgb, var(--chart-1) 54%, var(--card));
+  --chart-step-4: color-mix(in srgb, var(--chart-1) 68%, var(--card));
+  --chart-step-5: color-mix(in srgb, var(--chart-1) 84%, var(--card));
+  --chart-step-6: var(--chart-1);
+  --chart-none: color-mix(in srgb, var(--muted-foreground) 35%, var(--card));
+
+  /* Sidebar */
+  --sidebar: #F4F5F7;
+  --sidebar-foreground: #353C44;
+  --sidebar-accent: #D4D9DE;
+  --sidebar-accent-foreground: #262B31;
+  --sidebar-border: #D4D9DE;
+
+  /* Type: Inter, 14px base */
+  --font-sans: "Inter", "Segoe UI", Arial, sans-serif;
+  --font-mono: Consolas, "SF Mono", Menlo, monospace;
+  --text-2xs: 0.6875rem;  /* 11 */
+  --text-xs: 0.75rem;     /* 12 */
+  --text-sm: 0.8125rem;   /* 13 */
+  --text-base: 0.875rem;  /* 14 */
+  --text-md: 1rem;        /* 16 */
+  --text-lg: 1.125rem;    /* 18 */
+  --text-xl: 1.25rem;     /* 20 */
+  --text-2xl: 1.5rem;     /* 24 */
+  --text-3xl: 1.875rem;   /* 30 */
+  --text-4xl: 2.25rem;    /* 36 */
+
+  /* Space: 4px steps */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+
+  /* Corners */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;    /* buttons, inputs, menu rows */
+  --radius-lg: 0.75rem;   /* cards, panels */
+  --radius-full: 9999px;
+
+  /* Shadow: only for things that float above the page */
+  --shadow-md: 0 4px 8px -2px rgb(20 24 27 / 0.10), 0 2px 4px -2px rgb(20 24 27 / 0.06);
+  --shadow-lg: 0 12px 24px -4px rgb(20 24 27 / 0.14), 0 4px 8px -4px rgb(20 24 27 / 0.08);
+
+  /* Motion */
+  --duration-fast: 120ms;
+  --duration-base: 180ms;
+  --duration-slow: 240ms;
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+
+  /* Shapes for controls. Only the shape: the colour comes from the token of the control. */
+  --mask-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+  --mask-x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E");
+  --mask-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E");
+
+  /* Frame */
+  --sidebar-width: 19.5rem;
+  --rail-width: 4rem;
+}
+
+:root.dark {
+  color-scheme: dark;
+  --background: #14181B;
+  --foreground: #F4F5F7;
+  --card: #262B31;
+  --popover: #262B31;
+  --muted: #353C44;
+  --muted-foreground: #BCC3CA;
+  --accent: #353C44;
+  --accent-foreground: #F4F5F7;
+  --border: #353C44;
+  --input: #77818C;
+  --ring: #67A6E6;
+  --primary: #67A6E6;
+  --primary-hover: #98C7F7;
+  --primary-foreground: #14181B;
+  --success: #64B491;
+  --warning: #D4923A;
+  --destructive: #EC7B70;
+  --info: #4DB1C2;
+  --success-muted: #24462C;      --success-muted-foreground: #98D1B6;
+  --warning-muted: #4D3A13;      --warning-muted-foreground: #F2B966;
+  --destructive-muted: #5B2F28;  --destructive-muted-foreground: #FEA89E;
+  --info-muted: #13444F;         --info-muted-foreground: #8BCFDB;
+  --destructive-foreground: #14181B;
+  --chart-1: #3284D0;
+  --chart-2: #D0787B;
+  --chart-3: #BD41A0;
+  --chart-4: #00AA6F;
+  --chart-5: #7278E4;
+  --sidebar: #262B31;
+  --sidebar-foreground: #E8EAED;
+  --sidebar-accent: #353C44;
+  --sidebar-accent-foreground: #F4F5F7;
+  --sidebar-border: #353C44;
+}
+
+/* ───────────────────────── 2. BASE ───────────────────────── */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+/* One page of the portal fades into the next page. The top bar and the sidebar are in the same position, so they look still. */
+@view-transition { navigation: auto; }
+html:has(.koc-home) { scroll-behavior: smooth; }
+html[data-links="bar"] { scroll-padding-bottom: 5.5rem; }
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font: 400 var(--text-base)/1.5 var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4, p, ul, ol, figure, dl, dd { margin: 0; }
+ul, ol { padding: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: var(--primary); }
+[hidden] { display: none !important; }
+/* The arrow of a part that opens */
+summary { display: flex; align-items: center; gap: var(--space-1); width: fit-content; list-style: none; cursor: pointer; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: ""; flex: none; width: 0.75rem; height: 0.75rem; background: currentColor; -webkit-mask: var(--mask-chevron) center / contain no-repeat; mask: var(--mask-chevron) center / contain no-repeat; transition: transform var(--duration-fast) var(--ease-out); }
+details[open] > summary::before { transform: rotate(90deg); }
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="off"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+.koc-sr {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+.koc-skip:not(:focus) {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+}
+.koc-skip:focus {
+  position: fixed; z-index: 100; top: var(--space-3); left: var(--space-3);
+  padding: var(--space-2) var(--space-3); border-radius: var(--radius-md);
+  background: var(--primary); color: var(--primary-foreground);
+}
+
+/* ───────────────────────── 3. COMPONENTS ───────────────────────── */
+
+/* Icon: KOC.icon("search") or <i data-koc-icon="search"></i> */
+.koc-icon { width: 1rem; height: 1rem; flex: none; display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+i[data-koc-icon] { display: inline-flex; flex: none; }
+.koc-emblem { display: block; height: 2.5rem; width: 2.05rem; flex: none; color: var(--primary); }
+
+/* Small upper-case label above a title or a group */
+.koc-eyebrow {
+  font-size: var(--text-2xs); font-weight: 500; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--muted-foreground);
+}
+.koc-muted { color: var(--muted-foreground); }
+.koc-small { font-size: var(--text-xs); }
+
+/* Button */
+.koc-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  height: 2.25rem; padding: 0 var(--space-4);
+  border: 1px solid var(--input); border-radius: var(--radius-md);
+  background: var(--background); color: var(--foreground);
+  font-size: var(--text-sm); font-weight: 500; text-decoration: none; white-space: nowrap;
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+.koc-button:hover { background: var(--accent); }
+.koc-button--primary { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+.koc-button--primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+.koc-button--danger { background: var(--destructive); border-color: var(--destructive); color: var(--destructive-foreground); }
+.koc-button--danger:hover { background: var(--destructive); filter: brightness(0.92); }
+.koc-button--ghost { background: transparent; border-color: transparent; }
+.koc-button--small { height: 1.75rem; padding: 0 var(--space-3); font-size: var(--text-xs); }
+.koc-button:disabled { opacity: 0.5; cursor: not-allowed; }
+.koc-icon-button {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 2rem; height: 2rem; border: 0; border-radius: var(--radius-md);
+  background: transparent; color: var(--muted-foreground);
+  transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+}
+.koc-icon-button:hover { background: var(--accent); color: var(--accent-foreground); }
+.koc-icon-button[aria-pressed="true"] { color: var(--primary); }
+
+/* Badge: a short label. Status badges always have an icon or a word, not only a colour. */
+.koc-badge {
+  display: inline-flex; align-items: center; gap: var(--space-1);
+  height: 1.25rem; padding: 0 var(--space-2);
+  border: 1px solid var(--border); border-radius: var(--radius-md);
+  font-size: var(--text-xs); font-weight: 500; white-space: nowrap;
+}
+.koc-badge .koc-icon { width: 0.75rem; height: 0.75rem; }
+.koc-badge--success { background: var(--success-muted); color: var(--success-muted-foreground); border-color: transparent; }
+.koc-badge--warning { background: var(--warning-muted); color: var(--warning-muted-foreground); border-color: transparent; }
+.koc-badge--danger { background: var(--destructive-muted); color: var(--destructive-muted-foreground); border-color: transparent; }
+.koc-badge--info { background: var(--info-muted); color: var(--info-muted-foreground); border-color: transparent; }
+
+/* Card */
+.koc-card { min-width: 0; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-5); }
+.koc-card__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-4); }
+.koc-card__title { font-size: var(--text-md); font-weight: 500; line-height: 1.4; }
+.koc-card__note { font-size: var(--text-xs); color: var(--muted-foreground); }
+
+/* KPI card */
+.koc-kpis { display: grid; gap: var(--space-2); list-style: none; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); }
+.koc-kpi {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: 1fr auto auto; column-gap: var(--space-3); align-items: end;
+  min-width: 0; padding: var(--space-2) var(--space-3);
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg);
+}
+/* The cards of one row have their labels, values and notes on the same lines. A long text goes to a second line: it is never cut. */
+@supports (grid-template-rows: subgrid) { .koc-kpis > .koc-kpi { grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; } }
+.koc-kpi__label { grid-column: 1 / -1; align-self: start; font-size: var(--text-xs); line-height: 1.4; color: var(--muted-foreground); overflow-wrap: anywhere; }
+.koc-kpi__value { font-size: var(--text-3xl); font-weight: 300; line-height: 1.25; letter-spacing: -0.02em; white-space: nowrap; }
+.koc-kpi__unit { margin-left: 0.15em; font-size: var(--text-xs); letter-spacing: 0; color: var(--muted-foreground); }
+.koc-kpi__trend { height: 1.75rem; width: 100%; min-width: 0; margin-bottom: 0.3rem; overflow: visible; color: var(--primary); opacity: 0.6; }
+.koc-kpi__status { grid-column: 1 / -1; align-self: start; display: flex; align-items: flex-start; gap: var(--space-1); min-width: 0; min-height: 1.1rem; font-size: var(--text-2xs); line-height: 1.4; color: var(--muted-foreground); overflow-wrap: anywhere; }
+.koc-kpi__status .koc-icon { width: 0.75rem; height: 0.75rem; margin-top: 0.1rem; }
+.koc-kpi__status--good { color: var(--success); }
+.koc-kpi__status--watch { color: var(--warning); }
+.koc-kpi__status--poor { color: var(--destructive); }
+
+/* The change from the period before, below a figure */
+.koc-change { grid-column: 1 / -1; align-self: start; display: flex; align-items: flex-start; gap: var(--space-1); min-width: 0; min-height: 1.1rem; font-size: var(--text-2xs); line-height: 1.4; color: var(--muted-foreground); }
+.koc-change .koc-icon { width: 0.8125rem; height: 0.8125rem; margin-top: 0.1rem; }
+.koc-change b { font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.koc-change--good :is(.koc-icon, b) { color: var(--success); }
+.koc-change--poor :is(.koc-icon, b) { color: var(--destructive); }
+
+/* A KPI card that opens its detail: all of the card is the link */
+.koc-kpi:has(.koc-kpi__label a) { position: relative; transition: border-color var(--duration-fast) var(--ease-out); }
+.koc-kpi:has(.koc-kpi__label a):hover { border-color: var(--primary); }
+.koc-kpi__label a { color: inherit; text-decoration: none; }
+.koc-kpi__label a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.koc-kpi__label a:focus-visible { outline: 0; }
+.koc-kpi:has(.koc-kpi__label a:focus-visible) { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+/* A large figure, and a share of a total */
+.koc-figure { display: flex; align-items: baseline; font-size: 3rem; font-weight: 300; line-height: 1.15; letter-spacing: -0.03em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.koc-figure small { margin-left: var(--space-2); font-size: var(--text-sm); letter-spacing: 0; color: var(--muted-foreground); }
+.koc-share { display: flex; gap: 2px; height: 0.625rem; margin: var(--space-4) 0; border-radius: var(--radius-full); overflow: hidden; }
+.koc-share__parts { display: grid; gap: var(--space-2); list-style: none; font-size: var(--text-sm); }
+.koc-share__parts li { display: flex; justify-content: space-between; }
+.koc-share__parts li > span { display: inline-flex; align-items: center; gap: var(--space-2); }
+.koc-share__parts b { font-weight: 500; font-variant-numeric: tabular-nums; }
+
+/* Form controls */
+.koc-field { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
+.koc-label { font-size: var(--text-xs); font-weight: 500; }
+.koc-help { font-size: var(--text-xs); color: var(--muted-foreground); }
+.koc-error { font-size: var(--text-xs); color: var(--destructive); }
+.koc-input, .koc-select, .koc-textarea {
+  width: 100%; height: 2.25rem; padding: 0 var(--space-3);
+  background: var(--background); color: var(--foreground);
+  border: 1px solid var(--input); border-radius: var(--radius-md); font-size: var(--text-sm);
+  transition: border-color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
+}
+.koc-textarea { height: auto; min-height: 5rem; padding: var(--space-2) var(--space-3); }
+.koc-input::placeholder, .koc-textarea::placeholder { color: var(--muted-foreground); opacity: 1; }
+:is(.koc-input, .koc-select, .koc-textarea):focus-visible, .koc-check input:focus-visible { border-color: var(--ring); outline: 3px solid color-mix(in srgb, var(--ring) 50%, transparent); outline-offset: 0; }
+:is(.koc-input, .koc-select, .koc-textarea)[aria-invalid="true"] { border-color: var(--destructive); }
+:is(.koc-input, .koc-select, .koc-textarea):disabled { opacity: 0.5; cursor: not-allowed; }
+/* The x in a search box, and no arrows in a number box */
+.koc-input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; width: 0.875rem; height: 0.875rem; margin-left: var(--space-2); background: var(--muted-foreground); cursor: pointer; -webkit-mask: var(--mask-x) center / contain no-repeat; mask: var(--mask-x) center / contain no-repeat; }
+.koc-input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+.koc-input::-webkit-inner-spin-button { -webkit-appearance: none; appearance: none; margin: 0; }
+/* A search box with an icon: <span class="koc-search"><i data-koc-icon="search"></i><input class="koc-input" type="search"></span> */
+.koc-search { position: relative; display: block; }
+.koc-search > :is(i, .koc-icon) { position: absolute; top: 50%; left: 0.7rem; transform: translateY(-50%); color: var(--muted-foreground); pointer-events: none; }
+.koc-search > .koc-input { padding-left: 2.25rem; }
+
+/* Drop-down menu. koc.js makes the button and the list from a normal <select>. */
+button.koc-select { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); text-align: left; cursor: pointer; }
+button.koc-select:hover:not(:disabled), button.koc-select[aria-expanded="true"] { background: color-mix(in srgb, var(--accent) 45%, var(--background)); }
+button.koc-select > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+button.koc-select > .koc-icon { color: var(--muted-foreground); }
+button.koc-select.is-placeholder > span { color: var(--muted-foreground); }
+select.koc-select.is-native { position: absolute; width: 1px; height: 1px; min-width: 0; margin: 0; padding: 0; border: 0; opacity: 0; pointer-events: none; appearance: none; }
+.koc-popup { position: fixed; z-index: 85; display: flex; flex-direction: column; max-width: min(26rem, calc(100vw - 0.5rem)); overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--popover); color: var(--foreground); box-shadow: var(--shadow-md); font-size: var(--text-sm); animation: koc-open var(--duration-fast) var(--ease-out); }
+.koc-popup[data-side="top"] { --from: 4px; }
+@keyframes koc-open { from { opacity: 0; transform: translateY(var(--from, -4px)) scale(0.98); } }
+.koc-popup__find { display: flex; align-items: center; gap: var(--space-2); flex: none; padding: 0 var(--space-3); border-bottom: 1px solid var(--border); color: var(--muted-foreground); }
+.koc-popup__find input { flex: 1; min-width: 0; width: 8rem; height: 2.25rem; border: 0; outline: 0; background: none; color: var(--foreground); }
+.koc-popup__find input::placeholder { color: var(--muted-foreground); opacity: 1; }
+.koc-options { flex: 1; min-height: 0; padding: var(--space-1); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--input) transparent; }
+.koc-option { position: relative; display: flex; align-items: center; min-height: 2rem; padding: var(--space-1) 2rem var(--space-1) var(--space-2); border-radius: var(--radius-sm); line-height: 1.35; cursor: default; user-select: none; }
+.koc-option.is-active { background: var(--accent); color: var(--accent-foreground); }
+.koc-option[aria-disabled="true"] { opacity: 0.5; }
+.koc-option > .koc-icon { position: absolute; right: var(--space-2); }
+.koc-options__label { padding: var(--space-2) var(--space-2) var(--space-1); font-size: var(--text-xs); color: var(--muted-foreground); }
+.koc-options__none { padding: var(--space-3) var(--space-2); text-align: center; color: var(--muted-foreground); }
+
+/* Check box, option button and switch */
+.koc-check { display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); }
+.koc-check input { -webkit-appearance: none; appearance: none; position: relative; flex: none; width: 1rem; height: 1rem; margin: 0; border: 1px solid var(--input); border-radius: var(--radius-sm); background: var(--background); cursor: pointer; transition: background-color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out); }
+.koc-check input:checked { background: var(--primary); border-color: var(--primary); }
+.koc-check input[type="checkbox"]:not([role="switch"]):checked::after { content: ""; position: absolute; inset: 0; background: var(--primary-foreground); -webkit-mask: var(--mask-check) center / 0.8125rem no-repeat; mask: var(--mask-check) center / 0.8125rem no-repeat; }
+.koc-check input[type="radio"] { border-radius: var(--radius-full); }
+.koc-check input[type="radio"]:checked { background: var(--background); }
+.koc-check input[type="radio"]:checked::after { content: ""; position: absolute; inset: 0.1875rem; border-radius: var(--radius-full); background: var(--primary); }
+.koc-check input[role="switch"] { width: 2rem; height: 1.125rem; border-radius: var(--radius-full); background: var(--input); }
+.koc-check input[role="switch"]::after { content: ""; position: absolute; top: 1px; left: 1px; width: 0.875rem; height: 0.875rem; border-radius: var(--radius-full); background: var(--background); transition: transform var(--duration-fast) var(--ease-out); }
+.koc-check input[role="switch"]:checked { background: var(--primary); }
+.koc-check input[role="switch"]:checked::after { transform: translateX(0.875rem); }
+.koc-check input:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Filter row above charts and tables */
+.koc-filters { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-3); }
+.koc-filters .koc-field { width: 13rem; }
+
+/* Tabs */
+.koc-tabs { display: flex; gap: var(--space-1); border-bottom: 1px solid var(--border); overflow-x: auto; }
+.koc-tabs [role="tab"] {
+  height: 2.25rem; padding: 0 var(--space-3); border: 0; border-bottom: 2px solid transparent;
+  background: none; color: var(--muted-foreground); font-size: var(--text-sm); font-weight: 500; white-space: nowrap;
+}
+.koc-tabs [role="tab"]:hover { color: var(--foreground); }
+.koc-tabs [role="tab"][aria-selected="true"] { color: var(--primary); border-bottom-color: var(--primary); }
+.koc-tabs [role="tab"]:focus-visible { outline-offset: -2px; }
+.koc-tabpanel { padding-top: var(--space-4); }
+
+/* Table */
+.koc-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--card); }
+.koc-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.koc-table th, .koc-table td { padding: 0.55rem var(--space-4); text-align: left; white-space: nowrap; border-bottom: 1px solid var(--border); }
+.koc-table thead th { font-size: var(--text-xs); font-weight: 500; color: var(--muted-foreground); }
+.koc-table tbody th { font-weight: 500; }
+.koc-table tbody tr:last-child > * { border-bottom: 0; }
+.koc-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 45%, transparent); }
+.koc-table .koc-num { text-align: right; font-variant-numeric: tabular-nums; }
+.koc-table__sort { display: inline-flex; align-items: center; gap: var(--space-1); padding: 0; border: 0; background: none; font: inherit; color: inherit; }
+.koc-table__sort:hover { color: var(--foreground); }
+.koc-table__sort .koc-icon { width: 0.75rem; height: 0.75rem; opacity: 0.6; }
+[aria-sort="ascending"] .koc-table__sort, [aria-sort="descending"] .koc-table__sort { color: var(--foreground); }
+[aria-sort="ascending"] .koc-table__sort .koc-icon { opacity: 1; transform: rotate(180deg); }
+[aria-sort="descending"] .koc-table__sort .koc-icon { opacity: 1; }
+
+/* Alert */
+.koc-alert { display: flex; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-radius: var(--radius-lg); border: 1px solid var(--border); font-size: var(--text-sm); }
+.koc-alert > .koc-icon, .koc-alert > i { margin-top: 0.15rem; }
+.koc-alert strong { display: block; font-weight: 600; }
+.koc-alert--info { background: var(--info-muted); color: var(--info-muted-foreground); border-color: transparent; }
+.koc-alert--success { background: var(--success-muted); color: var(--success-muted-foreground); border-color: transparent; }
+.koc-alert--warning { background: var(--warning-muted); color: var(--warning-muted-foreground); border-color: transparent; }
+.koc-alert--danger { background: var(--destructive-muted); color: var(--destructive-muted-foreground); border-color: transparent; }
+
+/* Progress */
+.koc-meter { height: 0.5rem; border-radius: var(--radius-full); background: color-mix(in srgb, var(--primary) 18%, transparent); overflow: hidden; }
+.koc-meter > span { display: block; height: 100%; border-radius: inherit; background: var(--primary); }
+
+/* Empty and loading states */
+.koc-empty { display: grid; justify-items: center; gap: var(--space-1); padding: var(--space-8) var(--space-4); text-align: center; font-size: var(--text-sm); color: var(--muted-foreground); }
+.koc-empty .koc-icon { width: 1.5rem; height: 1.5rem; }
+.koc-empty strong { color: var(--foreground); font-weight: 500; }
+.koc-skeleton { height: 1rem; border-radius: var(--radius-sm); background: var(--muted); animation: koc-pulse 1.6s ease-in-out infinite; }
+@keyframes koc-pulse { 50% { opacity: 0.45; } }
+
+/* Dialog: native <dialog class="koc-dialog"> */
+.koc-dialog { width: min(28rem, calc(100vw - 2rem)); padding: var(--space-6); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--popover); color: var(--foreground); box-shadow: var(--shadow-lg); }
+.koc-dialog::backdrop { background: rgb(20 24 27 / 0.45); }
+.koc-dialog h2 { font-size: var(--text-lg); font-weight: 600; }
+.koc-dialog__actions { display: flex; justify-content: flex-end; gap: var(--space-2); margin-top: var(--space-5); }
+
+/* Short message at the bottom of the screen: KOC.toast("Saved") */
+.koc-toasts { position: fixed; z-index: 90; right: var(--space-4); bottom: var(--space-4); display: grid; gap: var(--space-2); }
+.koc-toast { padding: var(--space-3) var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--popover); box-shadow: var(--shadow-lg); font-size: var(--text-sm); }
+
+/* Charts */
+.koc-chart { position: relative; min-width: 0; }
+.koc-chart__plot { height: 15rem; }
+.koc-chart__plot svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.koc-chart__plot svg:focus-visible { outline-offset: 4px; border-radius: var(--radius-sm); }
+.koc-chart text { font: 400 var(--text-2xs) var(--font-sans); fill: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+.koc-chart text.is-value { fill: var(--foreground); font-weight: 500; }
+.koc-chart .is-grid { stroke: var(--border); stroke-width: 1; shape-rendering: crispEdges; }
+.koc-chart .is-zero { stroke: var(--muted-foreground); stroke-width: 1; shape-rendering: crispEdges; }
+.koc-chart .is-target { stroke: var(--muted-foreground); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.koc-chart .is-cross { stroke: var(--input); stroke-width: 1; }
+.koc-chart__plot g { transition: opacity var(--duration-fast) var(--ease-out); }
+.koc-chart__legend { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); margin-bottom: var(--space-3); list-style: none; font-size: var(--text-xs); color: var(--muted-foreground); }
+.koc-chart__legend li { display: flex; align-items: center; gap: var(--space-2); }
+.koc-chart__key { width: 0.625rem; height: 0.625rem; border-radius: 2px; flex: none; }
+.koc-chart__key--line { width: 0.875rem; height: 2px; }
+/* The card that follows the mouse: on all charts, and on each element with data-koc-tip */
+.koc-hover { position: fixed; z-index: 80; top: 0; left: 0; display: grid; gap: var(--space-1); min-width: 8.5rem; max-width: min(20rem, calc(100vw - 0.5rem)); padding: var(--space-2) var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--popover); color: var(--foreground); box-shadow: var(--shadow-lg); font-size: var(--text-xs); pointer-events: none; animation: koc-fade var(--duration-fast) var(--ease-out); }
+@keyframes koc-fade { from { opacity: 0; } }
+.koc-hover__title { font-weight: 600; }
+.koc-hover__row { display: flex; align-items: baseline; gap: var(--space-2); }
+.koc-hover__row > .koc-chart__key { align-self: center; }
+.koc-hover__row > span:not(.koc-chart__key) { color: var(--muted-foreground); }
+.koc-hover__row > b { margin-left: auto; padding-left: var(--space-3); font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.koc-hover__row > b:first-child { margin-left: 0; padding-left: 0; }
+.koc-hover__row.is-on :is(span, b) { color: var(--foreground); font-weight: 600; }
+.koc-hover__note { color: var(--muted-foreground); }
+/* The name of a control on hover or keyboard focus. koc.js makes it from the title attribute. */
+.koc-hint { position: fixed; z-index: 95; top: 0; left: 0; max-width: 20rem; padding: 0.3rem var(--space-2); border-radius: var(--radius-md); background: var(--foreground); color: var(--background); font-size: var(--text-xs); line-height: 1.35; pointer-events: none; animation: koc-fade var(--duration-fast) var(--ease-out); }
+[data-koc-tip] { -webkit-tap-highlight-color: transparent; }
+
+/* Heat map: KOC.heat(element, options) */
+.koc-heat { display: flex; flex-direction: column; min-width: 0; }
+.koc-heat table { flex: 1; width: 100%; border-collapse: separate; border-spacing: 2px; table-layout: fixed; font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+.koc-heat :is(th, td) { padding: 0 var(--space-3); border-radius: var(--radius-sm); font-weight: 400; text-align: right; }
+.koc-heat th:first-child { padding-left: var(--space-2); text-align: left; font-weight: 500; }
+.koc-heat thead th { height: 2rem; font-size: var(--text-xs); font-weight: 500; color: var(--foreground); }
+.koc-heat thead th:first-child { color: var(--muted-foreground); }
+.koc-heat td { position: relative; height: 2.75rem; }
+.koc-heat tbody td:not(.is-total) { background: color-mix(in srgb, var(--chart-1) var(--heat, 0%), var(--card)); }
+.koc-heat tbody td.is-none { background: color-mix(in srgb, var(--muted) 45%, transparent); color: var(--muted-foreground); }
+.koc-heat td > i { position: absolute; left: var(--space-2); bottom: 0.4rem; width: max(2px, calc((100% - 2 * var(--space-2)) * var(--bar))); height: 2px; border-radius: 1px; background: var(--chart-1); }
+.koc-heat tbody td:not(.is-total):hover { box-shadow: 0 0 0 2px var(--chart-1); }
+.koc-heat :is(th, td) { transition: background-color var(--duration-fast) var(--ease-out); }
+.koc-heat th.is-on { background: color-mix(in srgb, var(--chart-1) 12%, var(--card)); color: var(--primary); }
+.koc-heat .is-total { font-weight: 500; }
+.koc-heat tfoot :is(th, td) { height: 2.25rem; background: color-mix(in srgb, var(--muted) 60%, transparent); font-weight: 500; }
+.koc-heat__scale { display: flex; align-items: center; justify-content: flex-end; gap: var(--space-2); margin-top: var(--space-3); font-size: var(--text-xs); color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+.koc-heat__scale > span { width: 7rem; height: 0.5rem; border-radius: var(--radius-full); background: linear-gradient(to right, color-mix(in srgb, var(--chart-1) 4%, var(--card)), color-mix(in srgb, var(--chart-1) 48%, var(--card))); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--chart-1) 20%, transparent); }
+@media (max-width: 40rem) { .koc-heat :is(th, td) { padding: 0 var(--space-2); } .koc-heat table { font-size: var(--text-xs); } }
+
+.koc-chart__data { margin-top: var(--space-3); font-size: var(--text-xs); }
+.koc-chart__data summary { color: var(--muted-foreground); }
+.koc-chart__data summary:hover { color: var(--foreground); }
+.koc-chart__data .koc-table-wrap { margin-top: var(--space-2); }
+
+/* Page header */
+.koc-breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); list-style: none; font-size: var(--text-xs); color: var(--muted-foreground); }
+.koc-breadcrumb a { color: inherit; text-decoration: none; }
+.koc-breadcrumb a:hover { color: var(--foreground); text-decoration: underline; }
+.koc-breadcrumb li + li::before { content: "/"; margin-right: var(--space-2); }
+.koc-page-header__path { display: flex; align-items: center; gap: var(--space-1); min-height: 2rem; }
+.koc-page-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-3) var(--space-6); }
+.koc-page-title { font-size: var(--text-3xl); font-weight: 300; line-height: 1.2; letter-spacing: -0.02em; }
+
+/* Find window: Ctrl+K on every page */
+.koc-find { width: min(36rem, calc(100vw - 2rem)); margin-top: 12vh; padding: 0; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--popover); color: var(--foreground); box-shadow: var(--shadow-lg); overflow: hidden; }
+.koc-find::backdrop { background: rgb(20 24 27 / 0.35); }
+.koc-find__box { display: flex; align-items: center; gap: var(--space-3); padding: 0 var(--space-4); border-bottom: 1px solid var(--border); color: var(--muted-foreground); }
+.koc-find__box input { flex: 1; min-width: 0; height: 3rem; border: 0; outline: 0; background: none; color: var(--foreground); font-size: var(--text-md); }
+/* The list opens from the search box in the top bar, in the same position. */
+.koc-find.is-attached { position: fixed; inset: auto; width: 26rem; margin: 0; }
+.koc-find.is-attached::backdrop { background: transparent; }
+body:has(.koc-find.is-attached[open]) .koc-topbar__find { opacity: 0; }
+.koc-find.is-attached .koc-find__box { padding-right: var(--space-1); }
+.koc-find.is-attached .koc-find__box input { height: 2.375rem; font-size: var(--text-sm); }
+.koc-find.is-attached .koc-find__list { max-height: min(30rem, calc(100vh - 8rem)); }
+.koc-find__list { max-height: min(28rem, 64vh); overflow-y: auto; overscroll-behavior: contain; }
+/* The name of a group stays at the top while its links scroll. */
+.koc-find__group { padding: 0 var(--space-2) var(--space-2); }
+.koc-find__group + .koc-find__group { border-top: 1px solid var(--border); }
+.koc-find__label { position: sticky; z-index: 1; top: 0; margin: 0 calc(-1 * var(--space-2)); padding: var(--space-3) var(--space-5) var(--space-1); background: var(--popover); font-size: var(--text-xs); font-weight: 500; color: var(--muted-foreground); }
+.koc-find__item { width: 100%; border: 0; background: none; text-align: left; display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); color: inherit; text-decoration: none; font-size: var(--text-sm); scroll-margin: 2.25rem 0 var(--space-2); }
+.koc-find__item .koc-icon { color: var(--muted-foreground); }
+.koc-find__item[aria-selected="true"] { background: var(--accent); color: var(--accent-foreground); }
+
+/* ───────────────────────── 4. SHELL ───────────────────────── */
+
+/* The top bar and the sidebar. They are the same, and in the same position, on the landing page, next to a
+   dashboard and in each application:
+     <body class="koc-app"> <div data-koc-sidebar></div> <main class="koc-main"> …
+   With the thin sidebar, the page starts at the edge of the sidebar. The icons are in its middle, so the
+   space at their left and at their right is equal. */
+.koc-app { --side: var(--sidebar-width); --start: var(--space-8); padding-left: var(--side); transition: padding-left var(--duration-slow) var(--ease-out); }
+[data-rail] .koc-app { --side: var(--rail-width); --start: 0rem; }
+[data-framed] .koc-app { --side: 0rem; --start: var(--space-6); }
+[data-framed] .koc-main { padding-top: var(--space-4); padding-right: var(--space-6); }
+.koc-main { display: grid; gap: var(--space-6); align-content: start; min-width: 0; padding: 0 var(--space-8) var(--space-12) var(--start); outline: 0; }
+.koc-main > * { min-width: 0; }
+.koc-grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); }
+/* Two columns at most */
+.koc-grid--two { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(24rem, 40%)), 1fr)); }
+
+.koc-topbar { display: flex; align-items: center; gap: var(--space-3); min-height: 4.5rem; flex: none; }
+.koc-topbar__brand { display: flex; align-items: center; gap: var(--space-3); border-radius: var(--radius-sm); line-height: 1.3; color: inherit; text-decoration: none; }
+.koc-topbar__brand b { display: block; font-weight: 600; }
+.koc-topbar__brand small { display: block; font-size: var(--text-xs); color: var(--muted-foreground); }
+.koc-topbar__date { margin-left: auto; font-size: var(--text-xs); color: color-mix(in srgb, var(--foreground) 80%, transparent); text-align: right; }
+.koc-topbar__date b { color: var(--foreground); font-weight: 500; }
+.koc-topbar__find { display: inline-flex; align-items: center; gap: var(--space-2); height: 2.25rem; padding: 0 var(--space-3); border: 1px solid var(--input); border-radius: var(--radius-md); background: var(--background); color: var(--muted-foreground); font-size: var(--text-sm); white-space: nowrap; }
+.koc-topbar__find kbd { margin-left: var(--space-4); font: 400 var(--text-2xs) var(--font-mono); }
+/* The light sky of the landing page is behind the top bar on each page. */
+.koc-home[data-view="shell"], body.koc-app > .koc-topbar { background: linear-gradient(to bottom, color-mix(in srgb, var(--primary) 13%, var(--background)), var(--background) 4.5rem); }
+/* In an application, the top bar stays at the top while the page scrolls. A line shows below it then. */
+body.koc-app > .koc-topbar { position: sticky; z-index: 30; top: 0; margin-left: calc(-1 * var(--side)); padding: 0 var(--space-8) 0 calc(var(--side) + var(--start)); animation: koc-line linear both; animation-timeline: scroll(root); animation-range: 0 1rem; }
+@keyframes koc-line { to { box-shadow: 0 1px 0 var(--border); } }
+
+/* A dashboard in the middle: it fills the space below the top bar. */
+.koc-shell { display: flex; flex-direction: column; flex: 1; min-height: 0; gap: var(--space-3); }
+.koc-shell__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+.koc-shell__head p { font-size: var(--text-xs); line-height: 1.4; color: var(--muted-foreground); }
+.koc-shell__head h1 { font-size: var(--text-xl); font-weight: 400; line-height: 1.25; letter-spacing: -0.01em; }
+.koc-shell__actions { display: flex; align-items: center; gap: var(--space-2); flex: none; }
+.koc-shell__panel { position: relative; display: grid; flex: 1; min-height: 0; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--card); }
+.koc-shell__panel iframe { width: 100%; height: 100%; border: 0; }
+.koc-shell__panel[data-state="loading"]::before { content: ""; position: absolute; z-index: 1; inset: 0 auto auto 0; width: 30%; height: 2px; background: var(--primary); animation: koc-loading 1.2s linear infinite; }
+@keyframes koc-loading { from { transform: translateX(-100%); } to { transform: translateX(334%); } }
+.koc-shell__note { align-content: center; }
+.koc-shell__note h1 { font-size: inherit; font-weight: 500; color: var(--foreground); }
+.koc-shell__note .koc-shell__actions { margin-top: var(--space-3); color: var(--foreground); }
+.koc-shell__note .koc-button .koc-icon { width: 0.875rem; height: 0.875rem; }
+.koc-home[data-view="shell"] { height: 100vh; min-height: 0; overflow: hidden; }
+.koc-home[data-view="shell"] .koc-home__page { min-height: 0; padding-bottom: var(--space-4); }
+.koc-home[data-view="shell"] #koc-content { display: flex; flex: 1; min-height: 0; }
+/* On a phone the button shows its icon only. */
+@media (max-width: 40rem) { .koc-shell__head .koc-button { gap: 0; width: 2.25rem; padding: 0; font-size: 0; } }
+@media (max-height: 30rem) { .koc-home[data-view="shell"] { height: auto; } .koc-shell__panel { min-height: 24rem; } }
+
+.koc-sidebar {
+  position: fixed; z-index: 40; inset: 0 auto 0 0; width: var(--sidebar-width);
+  display: flex; flex-direction: column; overflow: hidden;
+  background: var(--sidebar); color: var(--sidebar-foreground); border-right: 1px solid var(--sidebar-border);
+}
+.koc-sidebar__top { display: flex; align-items: center; flex: none; }
+.koc-sidebar__toggle { margin-right: var(--space-3); color: inherit; }
+.koc-sidebar__toggle:hover { background: color-mix(in srgb, var(--sidebar-accent) 60%, transparent); color: var(--sidebar-accent-foreground); }
+.koc-sidebar__brand { display: flex; align-items: center; flex: 1; min-width: 0; gap: var(--space-3); height: 4.5rem; padding: 0 0.95rem; color: inherit; text-decoration: none; line-height: 1.25; }
+.koc-sidebar__brand b { display: block; font-size: var(--text-sm); font-weight: 600; white-space: nowrap; }
+.koc-sidebar__brand small { display: block; font-size: var(--text-xs); white-space: nowrap; }
+.koc-sidebar__body { flex: 1; min-height: 0; overflow: hidden auto; padding: 0 var(--space-3) var(--space-4); scrollbar-width: thin; scrollbar-color: var(--sidebar-border) transparent; }
+.koc-sidebar ul { list-style: none; }
+.koc-sidebar__row {
+  display: flex; align-items: center; gap: var(--space-3); width: 100%; height: 2.25rem; padding: 0 0.7rem;
+  border: 0; border-radius: var(--radius-md); background: transparent; color: inherit;
+  font-size: var(--text-sm); font-weight: 500; text-align: left; text-decoration: none; white-space: nowrap;
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+.koc-sidebar__row:hover { background: color-mix(in srgb, var(--sidebar-accent) 60%, transparent); color: var(--sidebar-accent-foreground); }
+.koc-sidebar__row:focus-visible, .koc-sidebar__link:focus-visible, .koc-sidebar__brand:focus-visible, .koc-pin:focus-visible { outline-offset: -2px; }
+.koc-sidebar__row > .koc-icon { width: 1.125rem; height: 1.125rem; }
+.koc-sidebar__row > span { flex: 1; overflow: hidden; text-overflow: ellipsis; }
+/* Find looks like a search box. Its icon stays in line with the icons below it. */
+.koc-sidebar__find { height: 2rem; margin: 0.125rem 0 var(--space-3); padding: 0 calc(0.7rem - 1px); border: 1px solid var(--sidebar-border); border-radius: var(--radius-lg); background: color-mix(in srgb, var(--background) 70%, transparent); color: var(--muted-foreground); font-weight: 400; }
+.koc-sidebar__find kbd { font: 400 var(--text-2xs) var(--font-mono); }
+.koc-sidebar__chevron { transition: transform var(--duration-fast) var(--ease-out); }
+.koc-sidebar__row > .koc-sidebar__chevron { width: 0.875rem; height: 0.875rem; opacity: 0.7; }
+[aria-expanded="true"] > .koc-sidebar__chevron { transform: rotate(90deg); }
+.koc-sidebar__title { display: flex; align-items: center; justify-content: space-between; height: 2rem; margin-top: var(--space-3); padding: 0 0.7rem; font-size: var(--text-xs); font-weight: 500; white-space: nowrap; }
+.koc-sidebar__title button { border: 0; background: none; padding: 0 var(--space-1); font-size: var(--text-xs); color: inherit; text-decoration: underline; }
+.koc-sidebar__sub { margin: 0 0 var(--space-1) 1.2rem; padding-left: 0.65rem; border-left: 1px solid var(--sidebar-border); }
+.koc-link-row { position: relative; display: flex; align-items: center; }
+.koc-sidebar__link { display: flex; align-items: center; gap: var(--space-2); flex: 1; min-width: 0; height: 1.875rem; padding: 0 1.9rem 0 var(--space-2); border-radius: var(--radius-md); color: inherit; font-size: var(--text-sm); text-decoration: none; }
+.koc-sidebar__link span:not(.koc-sr) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.koc-sidebar__link .koc-icon { width: 0.875rem; height: 0.875rem; opacity: 0.7; }
+.koc-sidebar__link:hover { background: color-mix(in srgb, var(--sidebar-accent) 60%, transparent); }
+.koc-sidebar__link[aria-current="page"] { background: var(--sidebar-accent); color: var(--sidebar-accent-foreground); font-weight: 500; }
+.koc-pin { position: absolute; right: 0.2rem; display: inline-flex; align-items: center; justify-content: center; width: 1.5rem; height: 1.5rem; padding: 0; border: 0; border-radius: var(--radius-sm); background: none; color: inherit; opacity: 0; }
+.koc-pin .koc-icon { width: 0.8125rem; height: 0.8125rem; }
+.koc-pin[aria-pressed="true"] { opacity: 1; color: var(--primary); }
+.koc-pin[aria-pressed="true"] .koc-icon { fill: currentColor; }
+.koc-link-row:hover .koc-pin, .koc-link-row:focus-within .koc-pin { opacity: 1; }
+@media (hover: none) { .koc-pin { opacity: 1; } }
+.koc-sidebar__foot { display: flex; align-items: center; gap: var(--space-1); flex: none; padding: var(--space-2) var(--space-3); border-top: 1px solid var(--sidebar-border); }
+
+/* The rail: a thin strip of icons that opens over the page. The landing page always has it. Next to a
+   dashboard, the user can keep the sidebar open, with the button in the sidebar or with Ctrl+B. */
+@media screen and (min-width: 60.01rem) {
+  .koc-sidebar { transition: width var(--duration-slow) var(--ease-out), background-color var(--duration-base) var(--ease-out); }
+  /* The strip already shows the emblem, and the open sidebar already shows the name. */
+  .koc-app .koc-topbar__brand .koc-emblem { display: none; }
+  [data-links="side"]:not([data-rail]) .koc-app .koc-topbar__brand { visibility: hidden; }
+  [data-rail] .koc-sidebar:not(.is-open) { background: transparent; border-color: transparent; }
+  [data-rail] .koc-sidebar:not(.is-open) :is(.koc-sidebar__row, .koc-emblem) { color: var(--muted-foreground); }
+  [data-view="landing"] .koc-sidebar__toggle { display: none; }
+  [data-rail] .koc-sidebar { width: var(--rail-width); }
+  [data-rail] .koc-sidebar:not(.is-open) :is(.koc-sidebar__brand > span, .koc-sidebar__toggle, .koc-sidebar__row > span, .koc-sidebar__row kbd, .koc-sidebar__chevron, .koc-sidebar__sub, .koc-sidebar__more) { visibility: hidden; opacity: 0; }
+  [data-rail] .koc-sidebar:not(.is-open) .koc-sidebar__sub { display: none; }
+  [data-rail] .koc-sidebar:not(.is-open) .koc-sidebar__body { overflow: hidden; }
+  [data-rail] .koc-sidebar.is-open { width: var(--sidebar-width); box-shadow: var(--shadow-lg); }
+  [data-rail] .koc-sidebar.is-open :is(.koc-sidebar__brand > span, .koc-sidebar__row > span) { transition: opacity var(--duration-base) var(--ease-out); }
+  /* In the rail, Find is an icon only. */
+  [data-rail] .koc-sidebar:not(.is-open) .koc-sidebar__find { border-color: transparent; background: transparent; }
+  /* The rail shows where the user is. */
+  [data-rail] .koc-sidebar:not(.is-open) .koc-sidebar__row[data-here] { background: var(--sidebar-accent); color: var(--primary); }
+}
+
+/* Small screens: the sidebar is a drawer behind the sidebar button */
+.koc-menu-button { display: none; }
+.koc-scrim { display: none; }
+@media (max-width: 60rem) {
+  .koc-app, [data-rail] .koc-app, [data-framed] .koc-app { --side: 0rem; --start: var(--space-4); }
+  .koc-main { padding-right: var(--space-4); }
+  body.koc-app > .koc-topbar { padding: var(--space-3) var(--space-4); }
+  .koc-menu-button { display: inline-flex; }
+  .koc-sidebar { transform: translateX(-100%); visibility: hidden; transition: transform var(--duration-slow) var(--ease-out), visibility var(--duration-slow); }
+  .koc-sidebar__toggle { display: none; }
+  .koc-drawer-open .koc-sidebar { transform: none; visibility: visible; box-shadow: var(--shadow-lg); }
+  .koc-drawer-open .koc-scrim { display: block; position: fixed; inset: 0; z-index: 39; border: 0; background: rgb(20 24 27 / 0.45); }
+}
+
+/* ───────────────────────── 5. HOME PAGE ───────────────────────── */
+
+.koc-home { --bar-space: 5rem; position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: 100vh; }
+.koc-home__page { flex: 1; display: flex; flex-direction: column; min-width: 0; padding: 0 var(--space-8) var(--bar-space); }
+
+/* Moving oil field */
+.koc-hero-scene { position: absolute; z-index: -1; inset: 0 0 auto; height: 78vh; min-height: 32rem; overflow: hidden; background: linear-gradient(to bottom, color-mix(in srgb, var(--primary) 26%, var(--background)), color-mix(in srgb, var(--primary) 5%, var(--background)) 32%, var(--background) 60%); }
+/* The scene ends in the page colour, so no edge shows behind the KPI cards. */
+.koc-hero-scene::after { content: ""; position: absolute; inset: 60% 0 0; background: linear-gradient(to bottom, transparent, var(--background) 92%); }
+/* A light wash on the left keeps the title easy to read. */
+.koc-hero-scene::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(to right, color-mix(in srgb, var(--background) 62%, transparent), color-mix(in srgb, var(--background) 45%, transparent) 25%, transparent 48%); }
+.dark .koc-hero-scene::before { background: linear-gradient(to right, color-mix(in srgb, var(--background) 84%, transparent), color-mix(in srgb, var(--background) 74%, transparent) 30%, transparent 52%); }
+.koc-hero-scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.koc-hero-scene img { display: none; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.koc-hero-scene[data-state="still"] img { display: block; }
+.koc-hero-scene[data-state="still"] img.is-dark, .dark .koc-hero-scene[data-state="still"] img.is-light { display: none; }
+.dark .koc-hero-scene[data-state="still"] img.is-dark { display: block; }
+
+.koc-hero-row { flex: 1; display: flex; flex-direction: column; }
+.koc-hero { flex: 1; display: flex; flex-direction: column; justify-content: center; min-height: 9rem; padding: var(--space-2) 0 var(--space-4); }
+.koc-hero h1 { font-size: clamp(2.25rem, 4.2vw, 6rem); font-weight: 500; line-height: 0.88; letter-spacing: -0.04em; text-transform: uppercase; color: var(--primary); }
+.koc-hero h1 span { display: block; white-space: nowrap; }
+
+/* My dashboards: the pinned links, one click */
+.koc-mine { margin-bottom: var(--space-4); }
+.koc-mine__head { display: flex; align-items: center; gap: var(--space-4); min-height: 1.75rem; margin-bottom: var(--space-1); }
+.koc-mine__hint { font-size: var(--text-xs); color: var(--foreground); }
+.koc-mine__edit { display: inline-flex; align-items: center; gap: var(--space-1); height: 1.5rem; margin-left: auto; padding: 0 var(--space-2); border: 0; border-radius: var(--radius-md); background: none; color: var(--foreground); font-size: var(--text-xs); font-weight: 500; }
+.koc-mine__edit[hidden] { display: none; }
+.koc-mine__edit .koc-icon { width: 0.75rem; height: 0.75rem; }
+.koc-mine__edit:hover { color: var(--primary); }
+.is-editing .koc-mine__edit { height: 1.75rem; padding: 0 var(--space-3); background: var(--primary); color: var(--primary-foreground); }
+.koc-mine__list { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-2); list-style: none; }
+.koc-mine__list li { position: relative; }
+/* The same surface as a KPI card: the icon, the name, and the category below the name. */
+.koc-mine__item { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: center; gap: 0.125rem var(--space-3); width: 100%; height: 4.25rem; padding: 0 var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-lg); background: color-mix(in srgb, var(--card) 88%, transparent); color: var(--foreground); text-align: left; text-decoration: none; font-size: var(--text-sm); font-weight: 500; line-height: 1.25; transition: border-color var(--duration-fast) var(--ease-out); }
+.koc-mine__icon { grid-row: 1 / 3; align-self: center; display: inline-flex; color: var(--primary); }
+.koc-mine__icon .koc-icon { width: 1.125rem; height: 1.125rem; }
+.koc-mine__name { align-self: end; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.koc-mine__group { font-size: var(--text-2xs); font-weight: 400; line-height: 1.3; color: var(--muted-foreground); }
+.koc-mine:not(.is-editing) .koc-mine__item:hover { border-color: var(--primary); }
+/* A free place has a dashed line, so it does not look like a dashboard. */
+.koc-mine__slot, .koc-mine__empty { min-height: 4.25rem; border: 1px dashed color-mix(in srgb, var(--input) 65%, transparent); border-radius: var(--radius-lg); background: color-mix(in srgb, var(--card) 45%, transparent); font-size: var(--text-sm); }
+.koc-mine__slot { display: flex; align-items: center; justify-content: center; gap: var(--space-2); width: 100%; font-weight: 500; transition: background-color var(--duration-fast) var(--ease-out); }
+.koc-mine__slot .koc-icon { color: var(--muted-foreground); }
+.koc-mine__slot:hover { background: var(--accent); color: var(--accent-foreground); }
+.koc-mine__empty { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-2) var(--space-4); padding: var(--space-2) var(--space-4); text-align: center; }
+
+/* Edit: the tiles move with the pointer */
+.is-editing li[data-id] { touch-action: none; user-select: none; transition: transform var(--duration-base) var(--ease-out); }
+.is-editing li[data-id] .koc-mine__item { grid-template-columns: auto auto minmax(0, 1fr); column-gap: var(--space-2); padding-right: 1.75rem; cursor: grab; }
+.koc-mine__grip { grid-row: 1 / 3; align-self: center; width: 1rem; height: 1rem; color: var(--muted-foreground); }
+.is-editing li.is-dragged { z-index: 2; transition: none; }
+.is-editing li.is-dragged .koc-mine__item { cursor: grabbing; border-color: var(--primary); box-shadow: var(--shadow-lg); }
+.koc-mine__remove { position: absolute; top: 0.25rem; right: 0.25rem; display: inline-flex; align-items: center; justify-content: center; width: 1.5rem; height: 1.5rem; padding: 0; border: 0; border-radius: var(--radius-md); background: none; color: var(--muted-foreground); cursor: pointer; }
+.koc-mine__remove .koc-icon { width: 0.875rem; height: 0.875rem; }
+.koc-mine__remove:hover { background: var(--destructive-muted); color: var(--destructive-muted-foreground); }
+@media (max-width: 88rem) { .koc-mine__item { column-gap: var(--space-2); font-size: var(--text-xs); } }
+@media (max-width: 75rem) { .koc-mine__item { column-gap: var(--space-3); font-size: var(--text-sm); } .koc-mine__list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 40rem) { .koc-mine__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } .koc-mine__item { column-gap: var(--space-2); font-size: var(--text-xs); } .koc-mine__head { flex-wrap: wrap; gap: 0 var(--space-3); } .koc-mine__hint { order: 1; width: 100%; } .is-editing li[data-id] .koc-mine__icon { display: none; } .is-editing li[data-id] .koc-mine__item { grid-template-columns: auto minmax(0, 1fr); } }
+
+.koc-figures { display: grid; gap: var(--space-2); }
+.koc-figures__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-1) var(--space-4); font-size: var(--text-xs); color: var(--muted-foreground); }
+.koc-figures__head > div { display: flex; align-items: center; gap: var(--space-3); }
+.koc-figures__more { display: inline-flex; align-items: center; gap: var(--space-1); color: var(--primary); font-weight: 500; text-decoration: none; }
+.koc-figures__more:hover { text-decoration: underline; }
+.koc-figures__more .koc-icon { width: 0.75rem; height: 0.75rem; }
+.koc-figures__group { display: grid; gap: var(--space-1); }
+.koc-figures__group h3 { font-size: var(--text-xs); font-weight: 500; color: var(--muted-foreground); }
+.koc-home .koc-kpis { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.koc-home .koc-kpi { background: color-mix(in srgb, var(--card) 88%, transparent); }
+@media (max-width: 75rem) { .koc-home .koc-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 40rem) { .koc-home .koc-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* The first screen. It stops above the link bar. */
+.koc-home #koc-content { outline: 0; }
+.koc-first { display: flex; flex-direction: column; min-height: calc(100vh - 4.5rem - var(--bar-space)); }
+
+/* The detail below it */
+.koc-detail { padding-top: var(--space-8); margin-bottom: var(--space-6); scroll-margin-top: 0; outline: 0; }
+.koc-detail__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-2) var(--space-6); margin-bottom: var(--space-4); }
+.koc-detail__head h2 { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-3); font-size: var(--text-3xl); font-weight: 300; line-height: 1.2; letter-spacing: -0.02em; }
+.koc-detail__head h2 .koc-badge { letter-spacing: 0; line-height: 1; }
+.koc-detail__head p { max-width: 60rem; margin-top: var(--space-1); font-size: var(--text-sm); color: var(--muted-foreground); }
+.koc-detail__head ul { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); list-style: none; }
+.koc-detail__link { display: inline-flex; align-items: center; gap: var(--space-1); color: var(--primary); font-size: var(--text-sm); font-weight: 500; text-decoration: none; }
+.koc-detail__link:hover { text-decoration: underline; }
+.koc-detail__link .koc-icon { width: 0.875rem; height: 0.875rem; }
+.koc-detail__row { display: grid; grid-template-columns: var(--cols); gap: var(--space-3); }
+@media (min-width: 75.01rem) { .koc-detail > .koc-kpis { grid-template-columns: var(--cols); } }
+.koc-share__parts + figure { margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--border); }
+.koc-detail__row + .koc-detail__row, .koc-figures-large + .koc-kpis { margin-top: var(--space-3); }
+.koc-figures-large { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-8); margin-bottom: var(--space-8); list-style: none; }
+.koc-figures-large li { padding-top: var(--space-3); border-top: 1px solid var(--border); }
+.koc-figures-large .koc-kpi__trend { height: 3rem; margin: var(--space-3) 0 0; }
+@media (max-width: 75rem) {
+  .koc-detail__row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .koc-detail__row[data-small] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .koc-figures-large { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 48rem) { .koc-detail__row, .koc-detail__row[data-small] { grid-template-columns: minmax(0, 1fr); } .koc-figures-large { gap: var(--space-5); } .koc-figure { font-size: var(--text-4xl); } }
+
+.koc-home__foot { padding-top: var(--space-3); font-size: var(--text-2xs); color: var(--muted-foreground); }
+
+/* The link bar. It floats at the bottom and stays there as the page scrolls. */
+.koc-bar { position: fixed; z-index: 45; inset: auto 0 var(--space-4); display: flex; align-items: center; width: fit-content; max-width: calc(100vw - 2 * var(--space-2)); margin: 0 auto; padding: var(--space-1); border: 1px solid var(--border); border-radius: calc(var(--radius-lg) + var(--space-1)); background: color-mix(in srgb, var(--popover) 90%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: var(--shadow-lg); }
+.dark :is(.koc-bar, .koc-bar__panel > div) { border-color: color-mix(in srgb, var(--foreground) 22%, transparent); }
+.koc-bar ul { list-style: none; }
+.koc-bar > ul { display: flex; flex: 1; min-width: 0; margin-left: var(--space-1); padding-left: var(--space-1); border-left: 1px solid var(--border); }
+.koc-bar__tile { display: flex; align-items: center; justify-content: center; gap: var(--space-2); height: 2.5rem; padding: 0 var(--space-3); border: 0; border-radius: var(--radius-lg); background: none; color: var(--foreground); font-size: var(--text-sm); font-weight: 500; white-space: nowrap; transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out); }
+.koc-bar__tile .koc-icon { flex: none; width: 1.125rem; height: 1.125rem; color: var(--muted-foreground); transition: color var(--duration-fast) var(--ease-out); }
+.koc-bar__tile > span:not(.koc-sr) { max-width: 9rem; overflow: hidden; text-overflow: ellipsis; }
+.koc-bar__tile:hover, .koc-bar__tile[aria-expanded="true"] { background: color-mix(in srgb, var(--primary) 12%, transparent); color: var(--primary); }
+.koc-bar__tile:hover .koc-icon, .koc-bar__tile[aria-expanded="true"] .koc-icon { color: inherit; }
+.koc-bar__tile:focus-visible { outline-offset: -2px; }
+/* The space below the list is part of the panel, so the mouse can go from the button to the list. */
+.koc-bar__panel { --from: 4px; position: absolute; bottom: 100%; width: 21rem; max-width: calc(100vw - 2 * var(--space-2)); padding-bottom: var(--space-3); animation: koc-open var(--duration-fast) var(--ease-out); }
+.koc-bar__panel > div { max-height: calc(100vh - 7rem); overflow: hidden auto; padding: var(--space-2); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--popover); box-shadow: var(--shadow-lg); }
+.koc-bar__panel p { padding: var(--space-1) var(--space-2) var(--space-2); font-size: var(--text-xs); font-weight: 500; color: var(--muted-foreground); }
+.koc-bar__panel .koc-sidebar__link { height: auto; min-height: 2.125rem; line-height: 1.3; }
+.koc-bar__panel .koc-sidebar__link span:not(.koc-sr) { white-space: normal; }
+.koc-bar__panel .koc-sidebar__link:hover { background: var(--accent); color: var(--accent-foreground); }
+@media (max-width: 60rem) {
+  .koc-bar { width: auto; margin: 0 var(--space-2); }
+  .koc-bar li { flex: 1; min-width: 0; }
+  .koc-bar__tile { flex-direction: column; gap: 0.125rem; width: 100%; height: 3rem; padding: 0; font-size: var(--text-2xs); }
+  .koc-bar > .koc-bar__tile { flex: none; width: 3rem; }
+}
+/* On a phone the bar shows icons only. The open list shows the name. */
+@media (max-width: 40rem) { .koc-bar__tile > span:not(.koc-sr) { display: none; } .koc-bar > .koc-bar__tile { width: 2.25rem; } }
+[data-links="bar"] .koc-toasts { bottom: 5.5rem; }
+
+/* The home page with the rail (homeLinks: "rail"). The first screen stops a little before the edge, so that the next title shows. */
+.koc-home--rail { --bar-space: 3.75rem; }
+.koc-home--rail .koc-home__page { padding-bottom: var(--space-4); }
+.koc-home.koc-app .koc-home__page { padding-left: var(--start); }
+/* The user selects the sidebar or the bar, with a button in the top bar. The page then has one of the two. */
+[data-links="bar"] :is(.koc-sidebar, .koc-scrim, .koc-menu-button), [data-links="side"] .koc-bar { display: none; }
+[data-links="bar"]:not([data-framed]) .koc-app { --side: 0rem; --start: var(--space-8); }
+[data-links="bar"]:not([data-framed]) .koc-main { padding-bottom: 6.5rem; }
+[data-links="bar"] .koc-home[data-view="shell"] .koc-home__page { padding-bottom: 5rem; }
+[data-links="bar"] .koc-app .koc-topbar__brand { visibility: visible; }
+[data-links="bar"] .koc-app .koc-topbar__brand .koc-emblem { display: block; }
+.koc-bar__tile[data-here] { background: var(--accent); }
+.koc-bar__tile[data-here] .koc-icon { color: var(--primary); }
+.koc-bar__panel .koc-sidebar__link[aria-current="page"] { background: var(--accent); color: var(--accent-foreground); }
+.koc-sidebar__more { padding: 0 0.7rem; font-size: var(--text-xs); }
+
+@media (max-width: 60rem) {
+  .koc-home__page { padding: 0 var(--space-4) var(--bar-space); }
+  .koc-topbar { flex-wrap: wrap; padding: var(--space-3) 0; }
+  [data-links="bar"]:not([data-framed]) .koc-app { --start: var(--space-4); }
+  .koc-topbar__brand { flex: 1 1 60%; min-width: 0; }
+  .koc-topbar__date { display: none; }
+  .koc-topbar__find { margin-left: auto; }
+  .koc-topbar__find kbd { display: none; }
+  /* The longest line fills the width. */
+  .koc-hero h1 { font-size: min((100vw - 2 * var(--space-4)) / 11.2, 4.5rem); }
+}
+
+@media print {
+  body.koc-app > .koc-topbar { position: static; }
+  .koc-sidebar, .koc-bar, .koc-topbar__find, .koc-icon-button, .koc-hero-scene, .koc-filters, .koc-hover, .koc-hint, .koc-popup { display: none !important; }
+  .koc-app, [data-rail] .koc-app { --side: 0rem; --start: 0rem; }
+}
